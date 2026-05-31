@@ -1,0 +1,85 @@
+[
+    {
+        "id": "6e88de35407596b8",
+        "type": "tab",
+        "label": "sqlite create table",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "4b1978071ad573e9",
+        "type": "inject",
+        "z": "6e88de35407596b8",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "CREATE TABLE IF NOT EXISTS measurements (     id INTEGER PRIMARY KEY AUTOINCREMENT,     timestamp TEXT NOT NULL,     temperature REAL,     humidity REAL,     pressure REAL,     pm25 REAL,     pm10 REAL );",
+        "payload": "",
+        "payloadType": "date",
+        "x": 160,
+        "y": 200,
+        "wires": [
+            [
+                "f7f9985f1aee040c"
+            ]
+        ]
+    },
+    {
+        "id": "f7f9985f1aee040c",
+        "type": "sqlite",
+        "z": "6e88de35407596b8",
+        "mydb": "ea86c08575e88617",
+        "sqlquery": "msg.topic",
+        "sql": "",
+        "name": "Sensors-DB",
+        "x": 390,
+        "y": 200,
+        "wires": [
+            [
+                "351b632bda6212b2"
+            ]
+        ]
+    },
+    {
+        "id": "351b632bda6212b2",
+        "type": "debug",
+        "z": "6e88de35407596b8",
+        "name": "debug 14",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 550,
+        "y": 240,
+        "wires": []
+    },
+    {
+        "id": "ea86c08575e88617",
+        "type": "sqlitedb",
+        "db": "/tmp/sqlite",
+        "mode": "RWC"
+    },
+    {
+        "id": "6066e8257d3e711b",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-node-sqlite": "1.1.1"
+        }
+    }
+]

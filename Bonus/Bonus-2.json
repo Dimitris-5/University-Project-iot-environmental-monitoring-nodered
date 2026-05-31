@@ -1,0 +1,230 @@
+[
+    {
+        "id": "2c2ef2f195ead860",
+        "type": "tab",
+        "label": "Bonus-2",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "6d895fa7c601ccbb",
+        "type": "delay",
+        "z": "2c2ef2f195ead860",
+        "name": "",
+        "pauseType": "rate",
+        "timeout": "10",
+        "timeoutUnits": "minutes",
+        "rate": "1",
+        "nbRateUnits": "10",
+        "rateUnits": "minute",
+        "randomFirst": "1",
+        "randomLast": "5",
+        "randomUnits": "seconds",
+        "drop": false,
+        "allowrate": false,
+        "outputs": 1,
+        "x": 620,
+        "y": 180,
+        "wires": [
+            [
+                "401498c69d3aac93"
+            ]
+        ]
+    },
+    {
+        "id": "d58ffeac19266a2d",
+        "type": "mqtt in",
+        "z": "2c2ef2f195ead860",
+        "name": "",
+        "topic": "home/dht11",
+        "qos": "2",
+        "datatype": "auto-detect",
+        "broker": "4ff331d62a4a2474",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 290,
+        "y": 180,
+        "wires": [
+            [
+                "2d6deaec2ef8df4b"
+            ]
+        ]
+    },
+    {
+        "id": "2d6deaec2ef8df4b",
+        "type": "json",
+        "z": "2c2ef2f195ead860",
+        "name": "",
+        "property": "payload",
+        "action": "",
+        "pretty": false,
+        "x": 450,
+        "y": 180,
+        "wires": [
+            [
+                "6d895fa7c601ccbb"
+            ]
+        ]
+    },
+    {
+        "id": "401498c69d3aac93",
+        "type": "function",
+        "z": "2c2ef2f195ead860",
+        "name": "function 8",
+        "func": "let data = msg.payload;\n\n// Αν το payload έρχεται ως string, το μετατρέπουμε σε JSON object\nif (typeof data === \"string\") {\n    data = JSON.parse(data);\n}\n\nlet temperature = Number(data.temperature);\nlet humidity = Number(data.humidity);\nlet heatIndex = Number(data.heatIndex);\n\n// Έλεγχος για άκυρες τιμές\nif (isNaN(temperature) || isNaN(humidity) || isNaN(heatIndex)) {\n    node.error(\"Invalid sensor values\", msg);\n    return null;\n}\n\nmsg.topic = `\nINSERT INTO sensor_data (temperature, humidity, heatIndex)\nVALUES (${temperature}, ${humidity}, ${heatIndex});\n`;\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 790,
+        "y": 320,
+        "wires": [
+            [
+                "c42b8f9b072b97bc"
+            ]
+        ]
+    },
+    {
+        "id": "c42b8f9b072b97bc",
+        "type": "sqlite",
+        "z": "2c2ef2f195ead860",
+        "mydb": "ea86c08575e88617",
+        "sqlquery": "msg.topic",
+        "sql": "",
+        "name": "Home-DHT-DB",
+        "x": 980,
+        "y": 320,
+        "wires": [
+            [
+                "27f67ca7ce7e68cd"
+            ]
+        ]
+    },
+    {
+        "id": "27f67ca7ce7e68cd",
+        "type": "debug",
+        "z": "2c2ef2f195ead860",
+        "name": "debug 23",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1190,
+        "y": 320,
+        "wires": []
+    },
+    {
+        "id": "f918043029a04821",
+        "type": "inject",
+        "z": "2c2ef2f195ead860",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "SELECT      id,     timestamp,     temperature,     humidity,     heatIndex FROM sensor_data ORDER BY id DESC LIMIT 10;",
+        "payload": "",
+        "payloadType": "date",
+        "x": 320,
+        "y": 520,
+        "wires": [
+            [
+                "5e152118f86ee65c"
+            ]
+        ]
+    },
+    {
+        "id": "5e152118f86ee65c",
+        "type": "sqlite",
+        "z": "2c2ef2f195ead860",
+        "mydb": "ea86c08575e88617",
+        "sqlquery": "msg.topic",
+        "sql": "",
+        "name": "SELECT-DHT-VALUES",
+        "x": 530,
+        "y": 520,
+        "wires": [
+            [
+                "01e717b09b13e220"
+            ]
+        ]
+    },
+    {
+        "id": "01e717b09b13e220",
+        "type": "debug",
+        "z": "2c2ef2f195ead860",
+        "name": "debug 22",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 760,
+        "y": 520,
+        "wires": []
+    },
+    {
+        "id": "4ff331d62a4a2474",
+        "type": "mqtt-broker",
+        "name": "Rasberry-pi-broker",
+        "broker": "192.168.1.213",
+        "port": 1883,
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "ea86c08575e88617",
+        "type": "sqlitedb",
+        "db": "/tmp/sqlite",
+        "mode": "RWC"
+    },
+    {
+        "id": "eebaf3443a5c4b8e",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-node-sqlite": "1.1.1"
+        }
+    }
+]

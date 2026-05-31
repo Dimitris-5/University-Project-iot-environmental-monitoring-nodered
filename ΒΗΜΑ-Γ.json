@@ -1,0 +1,713 @@
+[
+    {
+        "id": "cface64734efa007",
+        "type": "tab",
+        "label": "Ερώτημα Γ",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "38b6b78a991f0c12",
+        "type": "function",
+        "z": "cface64734efa007",
+        "name": "function 5",
+        "func": "let results = [];\n\nmsg.payload.forEach(entry => {\n    let temperature = null;\n\n    entry.sensordatavalues.forEach(v => {\n        if (v.value_type === \"temperature\") {\n            temperature = Number(v.value);\n        }\n    });\n\n    results.push({\n        temperature: temperature,\n        timestamp: entry.timestamp\n    });\n});\n\n// Μετατρέπουμε τα αποτελέσματα σε array από msgs για το chart\nlet msgs = results.map(r => ({\n    payload: r.temperature,\n    timestamp: r.timestamp,\n    topic: \"temperature\"\n}));\n\nreturn [msgs];\n\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 680,
+        "y": 340,
+        "wires": [
+            [
+                "e5af1844d80ed8da",
+                "01738c6593b6649c"
+            ]
+        ]
+    },
+    {
+        "id": "e5af1844d80ed8da",
+        "type": "debug",
+        "z": "cface64734efa007",
+        "name": "debug 5",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 900,
+        "y": 340,
+        "wires": []
+    },
+    {
+        "id": "01738c6593b6649c",
+        "type": "ui_chart",
+        "z": "cface64734efa007",
+        "name": "",
+        "group": "659bcc8df8d2abaf",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "label": "Temperature vs Time ",
+        "chartType": "line",
+        "legend": "false",
+        "xformat": "HH:mm:ss",
+        "interpolate": "linear",
+        "nodata": "",
+        "dot": false,
+        "ymin": "",
+        "ymax": "",
+        "removeOlder": "0",
+        "removeOlderPoints": "3600",
+        "removeOlderUnit": "1",
+        "cutout": 0,
+        "useOneColor": false,
+        "useUTC": false,
+        "colors": [
+            "#1f77b4",
+            "#aec7e8",
+            "#ff7f0e",
+            "#2ca02c",
+            "#98df8a",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "outputs": 1,
+        "useDifferentColor": false,
+        "className": "",
+        "x": 877.8000030517578,
+        "y": 391.8000030517578,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "b3a66ebb55b9a98d",
+        "type": "function",
+        "z": "cface64734efa007",
+        "name": "function 3",
+        "func": "let results = [];\n\nmsg.payload.forEach(entry => {\n    let humidity = null;\n\n    entry.sensordatavalues.forEach(v => {\n        if (v.value_type === \"humidity\") {\n            humidity = Number(v.value);\n        }\n    });\n\n    results.push({\n        humidity: humidity,\n        timestamp: entry.timestamp\n    });\n});\n\n// Μετατρέπουμε τα αποτελέσματα σε array από msgs για το chart\nlet msgs = results.map(r => ({\n    payload: r.humidity,\n    timestamp: r.timestamp,\n    topic: \"humidity\"\n}));\n\nreturn [msgs];\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 660,
+        "y": 500,
+        "wires": [
+            [
+                "88e1cf493c93e342",
+                "96e17fa652e63ad0"
+            ]
+        ]
+    },
+    {
+        "id": "88e1cf493c93e342",
+        "type": "debug",
+        "z": "cface64734efa007",
+        "name": "debug 3",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 880,
+        "y": 500,
+        "wires": []
+    },
+    {
+        "id": "96e17fa652e63ad0",
+        "type": "ui_chart",
+        "z": "cface64734efa007",
+        "name": "",
+        "group": "659bcc8df8d2abaf",
+        "order": 3,
+        "width": 0,
+        "height": 0,
+        "label": "Humidity vs Time ",
+        "chartType": "line",
+        "legend": "false",
+        "xformat": "HH:mm:ss",
+        "interpolate": "linear",
+        "nodata": "",
+        "dot": false,
+        "ymin": "",
+        "ymax": "",
+        "removeOlder": "0",
+        "removeOlderPoints": "3600",
+        "removeOlderUnit": "1",
+        "cutout": 0,
+        "useOneColor": false,
+        "useUTC": false,
+        "colors": [
+            "#1f77b4",
+            "#aec7e8",
+            "#ff7f0e",
+            "#2ca02c",
+            "#98df8a",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "outputs": 1,
+        "useDifferentColor": false,
+        "className": "",
+        "x": 847.8000030517578,
+        "y": 551.8000030517578,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "7337afea9c2591d4",
+        "type": "function",
+        "z": "cface64734efa007",
+        "name": "function 4",
+        "func": "let results = [];\n\nmsg.payload.forEach(entry => {\n    let pressure = null;\n\n    entry.sensordatavalues.forEach(v => {\n        if (v.value_type === \"pressure\") {\n            pressure = Number(v.value);\n        }\n    });\n\n    results.push({\n        pressure: pressure,\n        timestamp: entry.timestamp\n    });\n});\n\n// Μετατρέπουμε τα αποτελέσματα σε array από msgs για το chart\nlet msgs = results.map(r => ({\n    payload: r.pressure,\n    timestamp: r.timestamp,\n    topic: \"pressure\"\n}));\n\nreturn [msgs];\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 660,
+        "y": 640,
+        "wires": [
+            [
+                "5fd928d66c47bfa1",
+                "95aebe5f710a83f6"
+            ]
+        ]
+    },
+    {
+        "id": "5fd928d66c47bfa1",
+        "type": "debug",
+        "z": "cface64734efa007",
+        "name": "debug 4",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 880,
+        "y": 640,
+        "wires": []
+    },
+    {
+        "id": "95aebe5f710a83f6",
+        "type": "ui_chart",
+        "z": "cface64734efa007",
+        "name": "",
+        "group": "659bcc8df8d2abaf",
+        "order": 7,
+        "width": 0,
+        "height": 0,
+        "label": "Pressure vs Time ",
+        "chartType": "line",
+        "legend": "false",
+        "xformat": "HH:mm:ss",
+        "interpolate": "linear",
+        "nodata": "",
+        "dot": false,
+        "ymin": "",
+        "ymax": "",
+        "removeOlder": "0",
+        "removeOlderPoints": "3600",
+        "removeOlderUnit": "1",
+        "cutout": 0,
+        "useOneColor": false,
+        "useUTC": false,
+        "colors": [
+            "#1f77b4",
+            "#aec7e8",
+            "#ff7f0e",
+            "#2ca02c",
+            "#98df8a",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "outputs": 1,
+        "useDifferentColor": false,
+        "className": "",
+        "x": 847.8000030517578,
+        "y": 691.8000030517578,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "68b3f26be27a80ef",
+        "type": "debug",
+        "z": "cface64734efa007",
+        "name": "debug 6",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 840,
+        "y": 800,
+        "wires": []
+    },
+    {
+        "id": "8ce954f635b47430",
+        "type": "ui_chart",
+        "z": "cface64734efa007",
+        "name": "",
+        "group": "659bcc8df8d2abaf",
+        "order": 9,
+        "width": 0,
+        "height": 0,
+        "label": "PM2.5 vs Time ",
+        "chartType": "line",
+        "legend": "false",
+        "xformat": "HH:mm:ss",
+        "interpolate": "linear",
+        "nodata": "",
+        "dot": false,
+        "ymin": "",
+        "ymax": "",
+        "removeOlder": "0",
+        "removeOlderPoints": "3600",
+        "removeOlderUnit": "1",
+        "cutout": 0,
+        "useOneColor": false,
+        "useUTC": false,
+        "colors": [
+            "#1f77b4",
+            "#aec7e8",
+            "#ff7f0e",
+            "#2ca02c",
+            "#98df8a",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "outputs": 1,
+        "useDifferentColor": false,
+        "className": "",
+        "x": 797.8000030517578,
+        "y": 851.8000030517578,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "0e59fcc79e504b84",
+        "type": "debug",
+        "z": "cface64734efa007",
+        "name": "debug 7",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 840,
+        "y": 940,
+        "wires": []
+    },
+    {
+        "id": "703d5bf138c060ec",
+        "type": "ui_chart",
+        "z": "cface64734efa007",
+        "name": "",
+        "group": "659bcc8df8d2abaf",
+        "order": 11,
+        "width": 0,
+        "height": 0,
+        "label": "PM10 vs Time ",
+        "chartType": "line",
+        "legend": "false",
+        "xformat": "HH:mm:ss",
+        "interpolate": "linear",
+        "nodata": "",
+        "dot": false,
+        "ymin": "",
+        "ymax": "",
+        "removeOlder": "0",
+        "removeOlderPoints": "3600",
+        "removeOlderUnit": "1",
+        "cutout": 0,
+        "useOneColor": false,
+        "useUTC": false,
+        "colors": [
+            "#1f77b4",
+            "#aec7e8",
+            "#ff7f0e",
+            "#2ca02c",
+            "#98df8a",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "outputs": 1,
+        "useDifferentColor": false,
+        "className": "",
+        "x": 797.8000030517578,
+        "y": 991.8000030517578,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "72c7c3540279da74",
+        "type": "inject",
+        "z": "cface64734efa007",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "600",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 190,
+        "y": 340,
+        "wires": [
+            [
+                "9e2fea52885d4171"
+            ]
+        ]
+    },
+    {
+        "id": "9e2fea52885d4171",
+        "type": "http request",
+        "z": "cface64734efa007",
+        "name": "",
+        "method": "GET",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "https://data.sensor.community/airrohr/v1/sensor/89225/",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 400,
+        "y": 340,
+        "wires": [
+            [
+                "38b6b78a991f0c12"
+            ]
+        ]
+    },
+    {
+        "id": "fb7432f064856398",
+        "type": "inject",
+        "z": "cface64734efa007",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "600",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 170,
+        "y": 500,
+        "wires": [
+            [
+                "19fed6579ed366fe"
+            ]
+        ]
+    },
+    {
+        "id": "19fed6579ed366fe",
+        "type": "http request",
+        "z": "cface64734efa007",
+        "name": "",
+        "method": "GET",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "https://data.sensor.community/airrohr/v1/sensor/89225/",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 380,
+        "y": 500,
+        "wires": [
+            [
+                "b3a66ebb55b9a98d"
+            ]
+        ]
+    },
+    {
+        "id": "8c9ce50f590d91e8",
+        "type": "inject",
+        "z": "cface64734efa007",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "600",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 170,
+        "y": 640,
+        "wires": [
+            [
+                "c7b3d21ddb68543f"
+            ]
+        ]
+    },
+    {
+        "id": "c7b3d21ddb68543f",
+        "type": "http request",
+        "z": "cface64734efa007",
+        "name": "",
+        "method": "GET",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "https://data.sensor.community/airrohr/v1/sensor/89225/",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 380,
+        "y": 640,
+        "wires": [
+            [
+                "7337afea9c2591d4"
+            ]
+        ]
+    },
+    {
+        "id": "801f5b394cd3368d",
+        "type": "inject",
+        "z": "cface64734efa007",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "600",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 130,
+        "y": 800,
+        "wires": [
+            [
+                "c8707d94addbedf1"
+            ]
+        ]
+    },
+    {
+        "id": "8e11320686d52179",
+        "type": "function",
+        "z": "cface64734efa007",
+        "name": "function 6",
+        "func": "let results = [];\n\nmsg.payload.forEach(entry => {\n    let pm25 = null;\n\n    entry.sensordatavalues.forEach(v => {\n        if (v.value_type === \"P2\") {   // PM2.5\n            pm25 = Number(v.value);\n        }\n    });\n\n    results.push({\n        pm25: pm25,\n        timestamp: entry.timestamp\n    });\n});\n\n// Μετατρέπουμε τα αποτελέσματα σε array από msgs για το chart\nlet msgs = results.map(r => ({\n    payload: r.pm25,\n    timestamp: r.timestamp,\n    topic: \"pm25\"\n}));\n\nreturn [msgs];\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 620,
+        "y": 800,
+        "wires": [
+            [
+                "68b3f26be27a80ef",
+                "8ce954f635b47430"
+            ]
+        ]
+    },
+    {
+        "id": "c8707d94addbedf1",
+        "type": "http request",
+        "z": "cface64734efa007",
+        "name": "",
+        "method": "GET",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "https://data.sensor.community/airrohr/v1/sensor/89224/",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 340,
+        "y": 800,
+        "wires": [
+            [
+                "8e11320686d52179"
+            ]
+        ]
+    },
+    {
+        "id": "687c84d29c9b0db3",
+        "type": "inject",
+        "z": "cface64734efa007",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "600",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 130,
+        "y": 940,
+        "wires": [
+            [
+                "3c17fbcbced5b2ca"
+            ]
+        ]
+    },
+    {
+        "id": "1d4cc1819a1a8b25",
+        "type": "function",
+        "z": "cface64734efa007",
+        "name": "function 7",
+        "func": "let results = [];\n\nmsg.payload.forEach(entry => {\n    let pm10 = null;\n\n    entry.sensordatavalues.forEach(v => {\n        if (v.value_type === \"P1\") {   // PM10\n            pm10 = Number(v.value);\n        }\n    });\n\n    results.push({\n        pm10: pm10,\n        timestamp: entry.timestamp\n    });\n});\n\n// Μετατρέπουμε τα αποτελέσματα σε array από msgs για το chart\nlet msgs = results.map(r => ({\n    payload: r.pm10,\n    timestamp: r.timestamp,\n    topic: \"pm10\"\n}));\n\nreturn [msgs];\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 620,
+        "y": 940,
+        "wires": [
+            [
+                "0e59fcc79e504b84",
+                "703d5bf138c060ec"
+            ]
+        ]
+    },
+    {
+        "id": "3c17fbcbced5b2ca",
+        "type": "http request",
+        "z": "cface64734efa007",
+        "name": "",
+        "method": "GET",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "https://data.sensor.community/airrohr/v1/sensor/89224/",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 340,
+        "y": 940,
+        "wires": [
+            [
+                "1d4cc1819a1a8b25"
+            ]
+        ]
+    },
+    {
+        "id": "659bcc8df8d2abaf",
+        "type": "ui_group",
+        "name": "function",
+        "tab": "b6c7104256b5da52",
+        "order": 1,
+        "disp": true,
+        "width": 11,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "b6c7104256b5da52",
+        "type": "ui_tab",
+        "name": "Sensor-Values",
+        "icon": "dashboard",
+        "order": 1,
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "be84dd45b3a2edd2",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-dashboard": "3.6.6"
+        }
+    }
+]

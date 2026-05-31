@@ -1,0 +1,85 @@
+[
+    {
+        "id": "e253fdda94d65598",
+        "type": "tab",
+        "label": "Ε-ΕΡΩΤΗΜΑ-AVERAGE-TABLE-SQLITE",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "15a142e6df05c6b6",
+        "type": "inject",
+        "z": "e253fdda94d65598",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "CREATE TABLE IF NOT EXISTS averages_4h (     id INTEGER PRIMARY KEY AUTOINCREMENT,     start_time TEXT NOT NULL,     end_time TEXT NOT NULL,     avg_temperature REAL,     avg_humidity REAL,     avg_pressure REAL,     avg_pm25 REAL,     avg_pm10 REAL,     created_at TEXT DEFAULT CURRENT_TIMESTAMP );",
+        "payload": "",
+        "payloadType": "date",
+        "x": 420,
+        "y": 240,
+        "wires": [
+            [
+                "1cdaedb9c0431c0a"
+            ]
+        ]
+    },
+    {
+        "id": "1cdaedb9c0431c0a",
+        "type": "sqlite",
+        "z": "e253fdda94d65598",
+        "mydb": "ea86c08575e88617",
+        "sqlquery": "msg.topic",
+        "sql": "",
+        "name": "AVERAGE-DB",
+        "x": 660,
+        "y": 240,
+        "wires": [
+            [
+                "b02edc22a25efbfc"
+            ]
+        ]
+    },
+    {
+        "id": "b02edc22a25efbfc",
+        "type": "debug",
+        "z": "e253fdda94d65598",
+        "name": "debug 8",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 860,
+        "y": 240,
+        "wires": []
+    },
+    {
+        "id": "ea86c08575e88617",
+        "type": "sqlitedb",
+        "db": "/tmp/sqlite",
+        "mode": "RWC"
+    },
+    {
+        "id": "06d20fda1f794ec4",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-node-sqlite": "1.1.1"
+        }
+    }
+]

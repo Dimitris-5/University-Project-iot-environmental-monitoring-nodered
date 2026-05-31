@@ -1,0 +1,280 @@
+[
+    {
+        "id": "36dac96b26f17643",
+        "type": "tab",
+        "label": "Ερώτημα Δ",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "16dfd23166ee7050",
+        "type": "function",
+        "z": "36dac96b26f17643",
+        "name": "Sensor-89225",
+        "func": "// Ασφάλεια: αν το payload δεν είναι array, μην κάνεις forEach\nif (!Array.isArray(msg.payload)) {\n    node.warn(\"Payload is not array, skipping\");\n    return null;\n}\n\nlet temperature = null;\nlet humidity = null;\nlet pressure = null;\nlet timestamp = null;\n\n// Το API επιστρέφει πολλές μετρήσεις → παίρνουμε την πιο πρόσφατη\nmsg.payload.forEach(entry => {\n    timestamp = entry.timestamp;\n\n    entry.sensordatavalues.forEach(v => {\n\n        if (v.value_type === \"temperature\") {\n            temperature = Number(v.value);\n        }\n\n        if (v.value_type === \"humidity\") {\n            humidity = Number(v.value);\n        }\n\n        if (v.value_type === \"pressure\") {\n            pressure = Number(v.value);\n        }\n\n    });\n});\n\n// Ενιαίο payload για JOIN ή SQLite\nmsg.payload = {\n    timestamp: timestamp,\n    temperature: temperature,\n    humidity: humidity,\n    pressure: pressure\n};\n\nmsg.topic = \"environment\";   // κοινό topic για JOIN ή DB\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 460,
+        "y": 100,
+        "wires": [
+            [
+                "0864691166d82a27"
+            ]
+        ]
+    },
+    {
+        "id": "db099a5d812347e4",
+        "type": "http request",
+        "z": "36dac96b26f17643",
+        "name": "",
+        "method": "GET",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "https://data.sensor.community/airrohr/v1/sensor/89225/",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 290,
+        "y": 100,
+        "wires": [
+            [
+                "16dfd23166ee7050"
+            ]
+        ]
+    },
+    {
+        "id": "b781efa5dd57abd9",
+        "type": "inject",
+        "z": "36dac96b26f17643",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "600",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 130,
+        "y": 100,
+        "wires": [
+            [
+                "db099a5d812347e4"
+            ]
+        ]
+    },
+    {
+        "id": "d69c1b11dbde87ca",
+        "type": "function",
+        "z": "36dac96b26f17643",
+        "name": "Sensor-89224",
+        "func": "// Ασφάλεια: αν το payload δεν είναι array, μην κάνεις forEach\nif (!Array.isArray(msg.payload)) {\n    node.warn(\"Payload is not array, skipping\");\n    return null;\n}\n\nlet pm25 = null;\nlet pm10 = null;\nlet timestamp = null;\n\n// Το API επιστρέφει πολλές μετρήσεις → παίρνουμε την πιο πρόσφατη\nmsg.payload.forEach(entry => {\n    timestamp = entry.timestamp;\n\n    entry.sensordatavalues.forEach(v => {\n\n        if (v.value_type === \"P2\") {      // PM2.5\n            pm25 = Number(v.value);\n        }\n\n        if (v.value_type === \"P1\") {      // PM10\n            pm10 = Number(v.value);\n        }\n\n    });\n});\n\n// Ενιαίο payload για JOIN ή SQLite\nmsg.payload = {\n    timestamp: timestamp,\n    pm25: pm25,\n    pm10: pm10\n};\n\nmsg.topic = \"pm\";   // κοινό topic για JOIN\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 480,
+        "y": 260,
+        "wires": [
+            [
+                "0864691166d82a27"
+            ]
+        ]
+    },
+    {
+        "id": "b955fe57fcdf8c35",
+        "type": "http request",
+        "z": "36dac96b26f17643",
+        "name": "",
+        "method": "GET",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "https://data.sensor.community/airrohr/v1/sensor/89224/",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 310,
+        "y": 260,
+        "wires": [
+            [
+                "d69c1b11dbde87ca"
+            ]
+        ]
+    },
+    {
+        "id": "fe090db60fea90fc",
+        "type": "inject",
+        "z": "36dac96b26f17643",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "600",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 150,
+        "y": 260,
+        "wires": [
+            [
+                "b955fe57fcdf8c35"
+            ]
+        ]
+    },
+    {
+        "id": "0864691166d82a27",
+        "type": "join",
+        "z": "36dac96b26f17643",
+        "name": "",
+        "mode": "custom",
+        "build": "object",
+        "property": "payload",
+        "propertyType": "msg",
+        "key": "topic",
+        "joiner": "\\n",
+        "joinerType": "str",
+        "useparts": false,
+        "accumulate": false,
+        "timeout": "",
+        "count": "2",
+        "reduceRight": false,
+        "reduceExp": "",
+        "reduceInit": "",
+        "reduceInitType": "num",
+        "reduceFixup": "",
+        "x": 630,
+        "y": 180,
+        "wires": [
+            [
+                "83a2b2fd45d4a342"
+            ]
+        ]
+    },
+    {
+        "id": "668ab448e29ae568",
+        "type": "debug",
+        "z": "36dac96b26f17643",
+        "name": "debug 10",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1280,
+        "y": 180,
+        "wires": []
+    },
+    {
+        "id": "4e19cb5b2ed123f4",
+        "type": "sqlite",
+        "z": "36dac96b26f17643",
+        "mydb": "ea86c08575e88617",
+        "sqlquery": "msg.topic",
+        "sql": "",
+        "name": "INSERT-MEASURMENTS",
+        "x": 1060,
+        "y": 180,
+        "wires": [
+            [
+                "668ab448e29ae568"
+            ]
+        ]
+    },
+    {
+        "id": "83a2b2fd45d4a342",
+        "type": "function",
+        "z": "36dac96b26f17643",
+        "name": "INSERT QUERY",
+        "func": "// Παίρνουμε τα δεδομένα από το JOIN node\nlet envm = msg.payload.environment;\nlet pm = msg.payload.pm;\n\n// Δημιουργούμε το SQL query όπως στο παράδειγμα σου\nvar sql = \"INSERT INTO measurements (timestamp, temperature, humidity, pressure, pm25, pm10) VALUES (\" +\n    \"'\" + envm.timestamp + \"', \" +\n    envm.temperature + \", \" +\n    envm.humidity + \", \" +\n    envm.pressure + \", \" +\n    pm.pm25 + \", \" +\n    pm.pm10 +\n\");\";\n\n// Βάζουμε το query στο msg.topic (όπως στο παράδειγμα RANDOMNUM)\nmsg.topic = sql;\n\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 810,
+        "y": 180,
+        "wires": [
+            [
+                "4e19cb5b2ed123f4"
+            ]
+        ]
+    },
+    {
+        "id": "ddcd0dabfc7611f0",
+        "type": "inject",
+        "z": "36dac96b26f17643",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "SELECT * FROM measurements ORDER BY TIMESTAMP DESC LIMIT 100;",
+        "payload": "",
+        "payloadType": "date",
+        "x": 740,
+        "y": 340,
+        "wires": [
+            [
+                "4e19cb5b2ed123f4"
+            ]
+        ]
+    },
+    {
+        "id": "ea86c08575e88617",
+        "type": "sqlitedb",
+        "db": "/tmp/sqlite",
+        "mode": "RWC"
+    },
+    {
+        "id": "7c0ba5551b8f2973",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-node-sqlite": "1.1.1"
+        }
+    }
+]

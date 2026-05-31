@@ -1,0 +1,256 @@
+[
+    {
+        "id": "02729919f1adeefa",
+        "type": "tab",
+        "label": "ΕΡΩΤΗΜΑ Ε",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "32d48c1ab702c4d5",
+        "type": "inject",
+        "z": "02729919f1adeefa",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "SELECT     start_time,     end_time,     ROUND(avg_temperature, 2) AS avg_temperature,     ROUND(avg_humidity, 2) AS avg_humidity,     ROUND(avg_pressure, 2) AS avg_pressure,     ROUND(avg_pm25, 2) AS avg_pm25,     ROUND(avg_pm10, 2) AS avg_pm10 FROM averages_4h ORDER BY id DESC LIMIT 2;",
+        "payload": "",
+        "payloadType": "date",
+        "x": 180,
+        "y": 200,
+        "wires": [
+            [
+                "636a1037d6d4ba68"
+            ]
+        ]
+    },
+    {
+        "id": "636a1037d6d4ba68",
+        "type": "sqlite",
+        "z": "02729919f1adeefa",
+        "mydb": "ea86c08575e88617",
+        "sqlquery": "msg.topic",
+        "sql": "",
+        "name": "SELECT-LAST2E-4HOURS-AVERAG",
+        "x": 410,
+        "y": 200,
+        "wires": [
+            [
+                "9997843e0cdcd3d8"
+            ]
+        ]
+    },
+    {
+        "id": "9997843e0cdcd3d8",
+        "type": "function",
+        "z": "02729919f1adeefa",
+        "name": "AVERAGES-JSON",
+        "func": "let rows = msg.payload;\n\nif (!rows || rows.length === 0) {\n    msg.payload = {\n        hasData: false,\n        rows: []\n    };\n    return msg;\n}\n\nmsg.payload = {\n    hasData: true,\n    rows: rows\n};\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 670,
+        "y": 200,
+        "wires": [
+            [
+                "f490d347a0b4aead",
+                "f64451dea7deca04"
+            ]
+        ]
+    },
+    {
+        "id": "f64451dea7deca04",
+        "type": "ui_template",
+        "z": "02729919f1adeefa",
+        "group": "a9a0d48daf8b6814",
+        "name": "SENSORS-UI",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "format": "<div ng-if=\"msg.payload.hasData\" style=\"font-family: Arial, sans-serif;\">\n\n    <h3>Τελευταίοι 2 μέσοι όροι 4ώρου</h3>\n\n    <table style=\"width:100%; border-collapse: collapse; text-align:center;\">\n        <thead>\n            <tr style=\"background-color:#eeeeee;\">\n                <th style=\"border:1px solid #999; padding:6px;\">Από</th>\n                <th style=\"border:1px solid #999; padding:6px;\">Έως</th>\n                <th style=\"border:1px solid #999; padding:6px;\">Θερμοκρασία</th>\n                <th style=\"border:1px solid #999; padding:6px;\">Υγρασία</th>\n                <th style=\"border:1px solid #999; padding:6px;\">Πίεση</th>\n                <th style=\"border:1px solid #999; padding:6px;\">PM2.5</th>\n                <th style=\"border:1px solid #999; padding:6px;\">PM10</th>\n            </tr>\n        </thead>\n\n        <tbody>\n            <tr ng-repeat=\"row in msg.payload.rows\">\n                <td style=\"border:1px solid #999; padding:6px;\">{{row.start_time}}</td>\n                <td style=\"border:1px solid #999; padding:6px;\">{{row.end_time}}</td>\n                <td style=\"border:1px solid #999; padding:6px;\">{{row.avg_temperature}} °C</td>\n                <td style=\"border:1px solid #999; padding:6px;\">{{row.avg_humidity}} %</td>\n                <td style=\"border:1px solid #999; padding:6px;\">{{row.avg_pressure}} Pa</td>\n                <td style=\"border:1px solid #999; padding:6px;\">{{row.avg_pm25}} μg/m³</td>\n                <td style=\"border:1px solid #999; padding:6px;\">{{row.avg_pm10}} μg/m³</td>\n            </tr>\n        </tbody>\n    </table>\n\n</div>\n\n<div ng-if=\"!msg.payload.hasData\" style=\"font-family: Arial, sans-serif;\">\n    <h3>Τελευταίοι 2 μέσοι όροι 4ώρου</h3>\n    <p>Δεν υπάρχουν ακόμα διαθέσιμες τιμές μέσων όρων.</p>\n</div>",
+        "storeOutMessages": true,
+        "fwdInMessages": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 920,
+        "y": 200,
+        "wires": [
+            [
+                "9d196b8191c02667"
+            ]
+        ]
+    },
+    {
+        "id": "f490d347a0b4aead",
+        "type": "debug",
+        "z": "02729919f1adeefa",
+        "name": "debug 17",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 960,
+        "y": 100,
+        "wires": []
+    },
+    {
+        "id": "9d196b8191c02667",
+        "type": "debug",
+        "z": "02729919f1adeefa",
+        "name": "debug 18",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1120,
+        "y": 200,
+        "wires": []
+    },
+    {
+        "id": "97d1dfcdd4edae85",
+        "type": "inject",
+        "z": "02729919f1adeefa",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "14400",
+        "crontab": "",
+        "once": true,
+        "onceDelay": 0.1,
+        "topic": "INSERT INTO averages_4h (     start_time,     end_time,     avg_temperature,     avg_humidity,     avg_pressure,     avg_pm25,     avg_pm10 ) SELECT     datetime('now', '-4 hours') AS start_time,     datetime('now') AS end_time,     AVG(temperature) AS avg_temperature,     AVG(humidity) AS avg_humidity,     AVG(pressure) AS avg_pressure,     AVG(pm25) AS avg_pm25,     AVG(pm10) AS avg_pm10 FROM measurements WHERE timestamp >= datetime('now', '-4 hours')   AND timestamp <= datetime('now');",
+        "payload": "",
+        "payloadType": "date",
+        "x": 210,
+        "y": 380,
+        "wires": [
+            [
+                "c58f004fcdea6c4d"
+            ]
+        ]
+    },
+    {
+        "id": "c58f004fcdea6c4d",
+        "type": "sqlite",
+        "z": "02729919f1adeefa",
+        "mydb": "ea86c08575e88617",
+        "sqlquery": "msg.topic",
+        "sql": "",
+        "name": "SELECT-AVERAGE-4HOURS",
+        "x": 550,
+        "y": 420,
+        "wires": [
+            [
+                "2b672d981c921a72"
+            ]
+        ]
+    },
+    {
+        "id": "2b672d981c921a72",
+        "type": "debug",
+        "z": "02729919f1adeefa",
+        "name": "debug 9",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 880,
+        "y": 420,
+        "wires": []
+    },
+    {
+        "id": "c021f18a66342ae5",
+        "type": "inject",
+        "z": "02729919f1adeefa",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "SELECT * FROM averages_4h ORDER BY start_time ASC LIMIT 100;",
+        "payload": "",
+        "payloadType": "date",
+        "x": 200,
+        "y": 460,
+        "wires": [
+            [
+                "c58f004fcdea6c4d"
+            ]
+        ]
+    },
+    {
+        "id": "ea86c08575e88617",
+        "type": "sqlitedb",
+        "db": "/tmp/sqlite",
+        "mode": "RWC"
+    },
+    {
+        "id": "a9a0d48daf8b6814",
+        "type": "ui_group",
+        "name": "UI",
+        "tab": "4c5d70565ccc2260",
+        "order": 1,
+        "disp": true,
+        "width": 21,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "4c5d70565ccc2260",
+        "type": "ui_tab",
+        "name": "SENSOR-AVERAGES",
+        "icon": "dashboard",
+        "order": 2,
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "dbfa4dad640626ae",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-node-sqlite": "1.1.1",
+            "node-red-dashboard": "3.6.6"
+        }
+    }
+]

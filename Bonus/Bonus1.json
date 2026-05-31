@@ -1,0 +1,374 @@
+[
+    {
+        "id": "3a634d64807b11a4",
+        "type": "tab",
+        "label": "Bonus-1",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "6351a2a97ee57cd8",
+        "type": "mqtt in",
+        "z": "3a634d64807b11a4",
+        "name": "",
+        "topic": "home/dht11",
+        "qos": "2",
+        "datatype": "auto-detect",
+        "broker": "4ff331d62a4a2474",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 170,
+        "y": 60,
+        "wires": [
+            [
+                "da1e6e119276e164"
+            ]
+        ]
+    },
+    {
+        "id": "da1e6e119276e164",
+        "type": "json",
+        "z": "3a634d64807b11a4",
+        "name": "",
+        "property": "payload",
+        "action": "",
+        "pretty": false,
+        "x": 330,
+        "y": 60,
+        "wires": [
+            [
+                "ca2209c4b26d72dd",
+                "14a717c9c2831347",
+                "8860faa0e2aa13fa"
+            ]
+        ]
+    },
+    {
+        "id": "9b9f24fe5614c140",
+        "type": "debug",
+        "z": "3a634d64807b11a4",
+        "name": "debug 19",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 560,
+        "y": 60,
+        "wires": []
+    },
+    {
+        "id": "ca2209c4b26d72dd",
+        "type": "function",
+        "z": "3a634d64807b11a4",
+        "name": "function temperature",
+        "func": "if (typeof msg.payload === \"string\") {\n    msg.payload = JSON.parse(msg.payload);\n}\n\n// Πάρε τη θερμοκρασία\nlet temp = msg.payload.temperature;\n\n// Βάλε μόνο τη θερμοκρασία στο payload\nmsg.payload = temp;\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 520,
+        "y": 180,
+        "wires": [
+            [
+                "675cd59f6980ed58"
+            ]
+        ]
+    },
+    {
+        "id": "14a717c9c2831347",
+        "type": "function",
+        "z": "3a634d64807b11a4",
+        "name": "function humidity",
+        "func": "if (typeof msg.payload === \"string\") {\n    msg.payload = JSON.parse(msg.payload);\n}\n\n// Πάρε τη θερμοκρασία\nlet humidity = msg.payload.humidity;\n\n// Βάλε μόνο τη θερμοκρασία στο payload\nmsg.payload = humidity;\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 490,
+        "y": 260,
+        "wires": [
+            [
+                "f61623acf98868bd"
+            ]
+        ]
+    },
+    {
+        "id": "8860faa0e2aa13fa",
+        "type": "function",
+        "z": "3a634d64807b11a4",
+        "name": "function heatIndex",
+        "func": "if (typeof msg.payload === \"string\") {\n    msg.payload = JSON.parse(msg.payload);\n}\n\n// Πάρε τη θερμοκρασία\nlet heatindex = msg.payload.temperature;\n\n// Βάλε μόνο τη θερμοκρασία στο payload\nmsg.payload = heatindex;\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 430,
+        "y": 340,
+        "wires": [
+            [
+                "281ea8c67d3a4438"
+            ]
+        ]
+    },
+    {
+        "id": "675cd59f6980ed58",
+        "type": "ui_chart",
+        "z": "3a634d64807b11a4",
+        "name": "",
+        "group": "dcea928e951f7344",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "label": "Temperature vs Time",
+        "chartType": "line",
+        "legend": "false",
+        "xformat": "HH:mm:ss",
+        "interpolate": "linear",
+        "nodata": "",
+        "dot": false,
+        "ymin": "",
+        "ymax": "",
+        "removeOlder": " 1",
+        "removeOlderPoints": "1000",
+        "removeOlderUnit": "60",
+        "cutout": 0,
+        "useOneColor": false,
+        "useUTC": false,
+        "colors": [
+            "#1f77b4",
+            "#aec7e8",
+            "#ff7f0e",
+            "#2ca02c",
+            "#98df8a",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "outputs": 1,
+        "useDifferentColor": false,
+        "className": "",
+        "x": 780,
+        "y": 180,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "281ea8c67d3a4438",
+        "type": "ui_chart",
+        "z": "3a634d64807b11a4",
+        "name": "",
+        "group": "dcea928e951f7344",
+        "order": 7,
+        "width": 0,
+        "height": 0,
+        "label": "Heat Index vs Time",
+        "chartType": "line",
+        "legend": "false",
+        "xformat": "HH:mm:ss",
+        "interpolate": "linear",
+        "nodata": "",
+        "dot": false,
+        "ymin": "",
+        "ymax": "",
+        "removeOlder": "1",
+        "removeOlderPoints": "1000",
+        "removeOlderUnit": "60",
+        "cutout": 0,
+        "useOneColor": false,
+        "useUTC": false,
+        "colors": [
+            "#1f77b4",
+            "#aec7e8",
+            "#ff7f0e",
+            "#2ca02c",
+            "#98df8a",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "outputs": 1,
+        "useDifferentColor": false,
+        "className": "",
+        "x": 670,
+        "y": 380,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "9e7e847c04996ffb",
+        "type": "debug",
+        "z": "3a634d64807b11a4",
+        "name": "debug 20",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 770,
+        "y": 80,
+        "wires": []
+    },
+    {
+        "id": "f61623acf98868bd",
+        "type": "ui_chart",
+        "z": "3a634d64807b11a4",
+        "name": "",
+        "group": "dcea928e951f7344",
+        "order": 4,
+        "width": 0,
+        "height": 0,
+        "label": "Humidity vs Time",
+        "chartType": "line",
+        "legend": "false",
+        "xformat": "HH:mm:ss",
+        "interpolate": "linear",
+        "nodata": "",
+        "dot": false,
+        "ymin": "",
+        "ymax": "",
+        "removeOlder": "1",
+        "removeOlderPoints": "1000",
+        "removeOlderUnit": "60",
+        "cutout": 0,
+        "useOneColor": false,
+        "useUTC": false,
+        "colors": [
+            "#1f77b4",
+            "#aec7e8",
+            "#ff7f0e",
+            "#2ca02c",
+            "#98df8a",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "outputs": 1,
+        "useDifferentColor": false,
+        "className": "",
+        "x": 730,
+        "y": 260,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "1267da80bdc39514",
+        "type": "ui_spacer",
+        "z": "3a634d64807b11a4",
+        "name": "spacer",
+        "group": "dcea928e951f7344",
+        "order": 2,
+        "width": 18,
+        "height": 1
+    },
+    {
+        "id": "ef71ec442d33e50e",
+        "type": "ui_spacer",
+        "z": "3a634d64807b11a4",
+        "name": "spacer",
+        "group": "dcea928e951f7344",
+        "order": 3,
+        "width": 18,
+        "height": 1
+    },
+    {
+        "id": "9b88f2f05b2aef4f",
+        "type": "ui_spacer",
+        "z": "3a634d64807b11a4",
+        "name": "spacer",
+        "group": "dcea928e951f7344",
+        "order": 5,
+        "width": 18,
+        "height": 1
+    },
+    {
+        "id": "777959233624e4b6",
+        "type": "ui_spacer",
+        "z": "3a634d64807b11a4",
+        "name": "spacer",
+        "group": "dcea928e951f7344",
+        "order": 6,
+        "width": 18,
+        "height": 1
+    },
+    {
+        "id": "4ff331d62a4a2474",
+        "type": "mqtt-broker",
+        "name": "Rasberry-pi-broker",
+        "broker": "192.168.1.213",
+        "port": 1883,
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "dcea928e951f7344",
+        "type": "ui_group",
+        "name": "Bonus-group",
+        "tab": "4ff4b46df0f48345",
+        "order": 1,
+        "disp": true,
+        "width": 18,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "4ff4b46df0f48345",
+        "type": "ui_tab",
+        "name": "Bonus",
+        "icon": "dashboard",
+        "order": 3,
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "7478fd843114620c",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-dashboard": "3.6.6"
+        }
+    }
+]

@@ -1,0 +1,182 @@
+[
+    {
+        "id": "ae1a546c299f422c",
+        "type": "tab",
+        "label": "Bonus-3",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "c63a93a936c02d21",
+        "type": "inject",
+        "z": "ae1a546c299f422c",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "SELECT      AVG(temperature) AS avgTemperature,     AVG(humidity) AS avgHumidity,     AVG(heatIndex) AS avgHeatIndex FROM sensor_data WHERE timestamp >= datetime('now', '-4 hours'); `;",
+        "payload": "",
+        "payloadType": "date",
+        "x": 320,
+        "y": 280,
+        "wires": [
+            [
+                "0412c6c6afcbd188"
+            ]
+        ]
+    },
+    {
+        "id": "bbf98c084b2a6d2f",
+        "type": "function",
+        "z": "ae1a546c299f422c",
+        "name": "function 9",
+        "func": "let row = msg.payload[0];\n\nlet avgTemperature = Number(row.avgTemperature);\nlet avgHumidity = Number(row.avgHumidity);\nlet avgHeatIndex = Number(row.avgHeatIndex);\n\nif (isNaN(avgTemperature) || isNaN(avgHumidity) || isNaN(avgHeatIndex)) {\n    node.error(\"Δεν υπάρχουν αρκετά δεδομένα για υπολογισμό μέσου όρου\", msg);\n    return null;\n}\n\nmsg.topic = `\nINSERT INTO sensor_averages \n(avgTemperature, avgHumidity, avgHeatIndex)\nVALUES \n(${avgTemperature}, ${avgHumidity}, ${avgHeatIndex});\n`;\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 720,
+        "y": 180,
+        "wires": [
+            [
+                "d1e19551931f5c8a"
+            ]
+        ]
+    },
+    {
+        "id": "0412c6c6afcbd188",
+        "type": "sqlite",
+        "z": "ae1a546c299f422c",
+        "mydb": "ea86c08575e88617",
+        "sqlquery": "msg.topic",
+        "sql": "",
+        "name": "Select-Averages",
+        "x": 520,
+        "y": 280,
+        "wires": [
+            [
+                "bbf98c084b2a6d2f"
+            ]
+        ]
+    },
+    {
+        "id": "d1e19551931f5c8a",
+        "type": "sqlite",
+        "z": "ae1a546c299f422c",
+        "mydb": "ea86c08575e88617",
+        "sqlquery": "msg.topic",
+        "sql": "",
+        "name": "Insert-Averages",
+        "x": 920,
+        "y": 180,
+        "wires": [
+            [
+                "5bb58316a941a9e7"
+            ]
+        ]
+    },
+    {
+        "id": "5bb58316a941a9e7",
+        "type": "debug",
+        "z": "ae1a546c299f422c",
+        "name": "debug 26",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1110,
+        "y": 180,
+        "wires": []
+    },
+    {
+        "id": "7f4eacfb8c4cb6a7",
+        "type": "inject",
+        "z": "ae1a546c299f422c",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "SELECT      id,     timestamp,     avgTemperature,     avgHumidity,     avgHeatIndex FROM sensor_averages ORDER BY id DESC;",
+        "payload": "",
+        "payloadType": "date",
+        "x": 340,
+        "y": 420,
+        "wires": [
+            [
+                "38d5f95216afcbae"
+            ]
+        ]
+    },
+    {
+        "id": "38d5f95216afcbae",
+        "type": "sqlite",
+        "z": "ae1a546c299f422c",
+        "mydb": "ea86c08575e88617",
+        "sqlquery": "msg.topic",
+        "sql": "",
+        "name": "Select-Averages",
+        "x": 520,
+        "y": 420,
+        "wires": [
+            [
+                "4cbee8932b24ba3d"
+            ]
+        ]
+    },
+    {
+        "id": "4cbee8932b24ba3d",
+        "type": "debug",
+        "z": "ae1a546c299f422c",
+        "name": "debug 27",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 690,
+        "y": 420,
+        "wires": []
+    },
+    {
+        "id": "ea86c08575e88617",
+        "type": "sqlitedb",
+        "db": "/tmp/sqlite",
+        "mode": "RWC"
+    },
+    {
+        "id": "72936f464b50c599",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-node-sqlite": "1.1.1"
+        }
+    }
+]
